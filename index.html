@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mr. Rocha’s English Class: IELTS 3 Unit 1 Writing</title>
+<style>
+  :root {
+    /* Chicago Bears Palette */
+    --bears-navy: #0B162A;
+    --bears-navy-light: #16294a;
+    --bears-orange: #C83803;
+    --bears-orange-dark: #962800;
+    --bears-orange-glow: #ff6026;
+    --shiny-blue: #00b4ff;
+    --shiny-blue-2: #2979ff;
+
+    /* Light Mode */
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --surface-2: #e6ecf5;
+    --text: #0B162A;
+    --text-muted: #40516c;
+    --border: #cbd5e1;
+    --shadow: rgba(11, 22, 42, 0.14);
+    --correct-bg: #dcfce7;
+    --correct-border: #16a34a;
+    --correct-text: #14532d;
+    --wrong-bg: #fee2e2;
+    --wrong-border: #dc2626;
+    --wrong-text: #7f1d1d;
+    --tip-bg: #fff3ed;
+    --tip-border: #C83803;
+  }
+
+  [data-theme="dark"] {
+    --bg: #070e1b;
+    --surface: #0f1e36;
+    --surface-2: #16294a;
+    --text: #f8fafc;
+    --text-muted: #cbd5e1;
+    --border: #334e78;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --correct-bg: #143924;
+    --correct-border: #22c55e;
+    --correct-text: #bbf7d0;
+    --wrong-bg: #451515;
+    --wrong-border: #ef4444;
+    --wrong-text: #fecaca;
+    --tip-bg: #2a1812;
+    --tip-border: #ff6026;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background 0.25s ease, color 0.25s ease;
+    padding-bottom: 60px;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--bears-navy) 0%, #162b52 70%, var(--bears-orange-dark) 100%);
+    color: #ffffff;
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 4px solid var(--bears-orange);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+
+  .header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge {
+    background: var(--bears-orange);
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.2rem;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 2px solid #fff;
+    box-shadow: 0 3px 0 var(--bears-orange-dark);
+    letter-spacing: 0.5px;
+  }
+
+  .header-title {
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .header-sub {
+    font-size: 0.8rem;
+    color: #e2e8f0;
+    font-weight: 500;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Progress Bar */
+  .progress-wrap {
+    max-width: 1000px;
+    margin: 12px auto 0;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #f8fafc;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 12px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 8%;
+    background: linear-gradient(90deg, var(--bears-orange), #ff8a00, #00b4ff);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1000px;
+    margin: 22px auto;
+    padding: 0 16px;
+  }
+
+  /* Section Cards */
+  .section {
+    display: none;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-top: 6px solid var(--bears-orange);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 28px var(--shadow);
+    animation: fadeIn 0.25s ease;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed var(--border);
+  }
+
+  .task-pill {
+    display: inline-block;
+    background: var(--bears-navy);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 2px solid var(--bears-orange);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  [data-theme="dark"] .task-pill {
+    background: var(--bears-orange);
+    border-color: #fff;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 14px 0 8px;
+    color: var(--text);
+  }
+
+  p, li {
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  /* Quick Step Nav */
+  .step-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .step-dot {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--border);
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--border);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+
+  .step-dot:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--border);
+  }
+
+  .step-dot.current {
+    background: var(--bears-orange);
+    color: #fff;
+    border-color: var(--bears-navy);
+    box-shadow: 0 3px 0 var(--bears-orange-dark);
+  }
+
+  .step-dot.done {
+    border-color: #16a34a;
+  }
+
+  /* 3D Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 800;
+    padding: 11px 20px;
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    text-decoration: none;
+    user-select: none;
+  }
+
+  .btn:hover:not(:disabled) {
+    filter: brightness(1.07);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(4px);
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-primary {
+    background: linear-gradient(180deg, #e0460d 0%, var(--bears-orange) 100%);
+    color: #ffffff;
+    box-shadow: 0 5px 0 var(--bears-orange-dark), 0 8px 14px rgba(0,0,0,0.2);
+  }
+  .btn-primary:active:not(:disabled) {
+    box-shadow: 0 1px 0 var(--bears-orange-dark);
+  }
+
+  .btn-navy {
+    background: linear-gradient(180deg, #1d355e 0%, var(--bears-navy) 100%);
+    color: #ffffff;
+    border-color: var(--bears-orange);
+    box-shadow: 0 5px 0 #040914, 0 8px 14px rgba(0,0,0,0.22);
+  }
+  .btn-navy:active:not(:disabled) {
+    box-shadow: 0 1px 0 #040914;
+  }
+
+  .btn-check {
+    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    box-shadow: 0 5px 0 #1e3a8a, 0 8px 14px rgba(0,0,0,0.2);
+  }
+  .btn-check:active:not(:disabled) {
+    box-shadow: 0 1px 0 #1e3a8a;
+  }
+
+  .btn-success {
+    background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+    color: #ffffff;
+    box-shadow: 0 5px 0 #14532d, 0 8px 14px rgba(0,0,0,0.2);
+  }
+  .btn-success:active:not(:disabled) {
+    box-shadow: 0 1px 0 #14532d;
+  }
+
+  .btn-theme {
+    background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
+    color: #0B162A;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 0 #64748b;
+  }
+  .btn-theme:active:not(:disabled) {
+    box-shadow: 0 1px 0 #64748b;
+  }
+
+  /* Shiny Blue Borders on Name, Date & Answer Boxes */
+  .shiny-input,
+  input[type="text"].answer-box,
+  input[type="date"].answer-box,
+  textarea.answer-box,
+  select.answer-box {
+    width: 100%;
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 2.5px solid var(--shiny-blue);
+    border-radius: 10px;
+    outline: none;
+    box-shadow: 0 0 8px rgba(0, 180, 255, 0.55), inset 0 0 4px rgba(41, 121, 255, 0.25);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .shiny-input:focus,
+  .answer-box:focus {
+    border-color: #60d5ff;
+    box-shadow: 0 0 14px rgba(0, 180, 255, 0.9), 0 0 4px #2979ff, inset 0 0 5px rgba(0, 180, 255, 0.3);
+  }
+
+  .answer-box.inline {
+    width: auto;
+    min-width: 180px;
+    display: inline-block;
+    padding: 6px 10px;
+    margin: 4px 4px;
+  }
+
+  .answer-box:disabled {
+    opacity: 0.88;
+    cursor: not-allowed;
+  }
+
+  .answer-box.is-correct {
+    border-color: var(--correct-border) !important;
+    background: var(--correct-bg) !important;
+    color: var(--correct-text) !important;
+    box-shadow: 0 0 8px rgba(22, 163, 74, 0.45) !important;
+  }
+
+  .answer-box.is-wrong {
+    border-color: var(--wrong-border) !important;
+    background: var(--wrong-bg) !important;
+    color: var(--wrong-text) !important;
+    box-shadow: 0 0 8px rgba(220, 38, 38, 0.45) !important;
+  }
+
+  /* Images */
+  .img-card {
+    background: #ffffff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 12px 0;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .img-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 8px;
+  }
+
+  .img-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .img-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 14px 0;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (max-width: 720px) {
+    .img-grid-3, .img-grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .img-caption {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0B162A;
+    margin-top: 6px;
+  }
+
+  /* Student Info Grid */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+  }
+
+  .field-group label {
+    display: block;
+    font-weight: 800;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+
+  /* Objectives & Tips */
+  .objectives-box {
+    background: var(--surface-2);
+    border-left: 6px solid var(--bears-orange);
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin: 16px 0;
+  }
+
+  .objectives-box ul {
+    padding-left: 22px;
+    margin-top: 8px;
+  }
+
+  .tip-box {
+    background: var(--tip-bg);
+    border: 2px solid var(--tip-border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+
+  .tip-box ul {
+    padding-left: 20px;
+    margin-top: 6px;
+  }
+
+  /* Question Item */
+  .q-item {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+
+  /* Feedback Box */
+  .feedback {
+    display: none;
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    border: 2px solid var(--border);
+    background: var(--surface-2);
+  }
+
+  .feedback.show {
+    display: block;
+  }
+
+  .feedback.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+  }
+
+  .feedback.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+
+  /* Tables */
+  table.word-bank {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  table.word-bank th {
+    background: var(--bears-navy);
+    color: #ffffff;
+    padding: 10px 12px;
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+
+  table.word-bank td {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  /* Adjectives word box */
+  .word-chip-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+    padding: 12px;
+    background: var(--surface-2);
+    border-radius: 10px;
+    border: 2px dashed var(--bears-orange);
+  }
+
+  .word-chip {
+    background: var(--bears-navy);
+    color: #ffffff;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  [data-theme="dark"] .word-chip {
+    background: var(--bears-orange);
+  }
+
+  /* Multi-select Adverb Tiles (Task 8) */
+  .adverb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .adverb-tile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 2.5px solid var(--shiny-blue);
+    box-shadow: 0 0 6px rgba(0, 180, 255, 0.45);
+    cursor: pointer;
+    font-weight: 700;
+    user-select: none;
+  }
+
+  .adverb-tile.selected {
+    background: var(--bears-orange);
+    color: #fff;
+    border-color: var(--bears-navy);
+  }
+
+  .adverb-tile.is-correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+  }
+
+  .adverb-tile.is-wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+
+  /* Reading passage */
+  .passage {
+    background: var(--surface-2);
+    border-left: 5px solid var(--bears-navy);
+    padding: 16px 18px;
+    border-radius: 10px;
+    margin: 12px 0;
+    line-height: 1.75;
+  }
+
+  [data-theme="dark"] .passage {
+    border-left-color: var(--bears-orange);
+  }
+
+  /* Action Bar */
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 2px solid var(--border);
+  }
+
+  .nav-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Results Dashboard */
+  .results-hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  .stat-card {
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+  }
+
+  .stat-big {
+    font-size: 2.3rem;
+    font-weight: 900;
+    color: var(--bears-orange);
+    line-height: 1.1;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+  }
+
+  .chart-box {
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .bar-label {
+    width: 72px;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 18px;
+    background: rgba(100,116,139,0.22);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.5s ease;
+  }
+
+  .bar-val {
+    width: 46px;
+    text-align: right;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+
+  .rec-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .rec-item {
+    background: var(--surface);
+    border-left: 5px solid var(--bears-orange);
+    border-radius: 10px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-left-width: 5px;
+    border-left-color: var(--bears-orange);
+  }
+
+  .rec-num {
+    display: inline-block;
+    background: var(--bears-navy);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+
+  /* Sample Answer Toggle */
+  .sample-panel {
+    display: none;
+    margin-top: 12px;
+    padding: 16px;
+    background: var(--surface-2);
+    border: 2px solid var(--bears-orange);
+    border-radius: 12px;
+  }
+  .sample-panel.show {
+    display: block;
+  }
+
+  /* Print Styles */
+  @media print {
+    header, .step-nav, .action-bar, .no-print, #themeToggle {
+      display: none !important;
+    }
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    main {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .section {
+      display: none !important;
+      box-shadow: none !important;
+      border: none !important;
+    }
+    #sec-results {
+      display: block !important;
+      page-break-before: avoid !important;
+      break-before: avoid !important;
+      margin-top: 0 !important;
+      padding: 12px !important;
+    }
+    .chart-box, .stat-card, .rec-item {
+      break-inside: avoid;
+      background: #f8fafc !important;
+      color: #000000 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="no-print">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">BEARS</div>
+      <div>
+        <div class="header-title">Mr. Rocha’s English Class: IELTS 3 Unit 1 Writing</div>
+        <div class="header-sub">Interactive Academic Writing Lab &bull; Line Graphs &amp; Task Achievement</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <button type="button" class="btn btn-theme" id="themeToggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+      <button type="button" class="btn btn-success" onclick="submitWorksheet()">🏁 Submit / Results</button>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span id="progressLabel">Section 1 of 12: Introduction</span>
+      <span id="checkedCountLabel">0 / 11 Tasks Checked</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Quick navigation dots -->
+  <nav class="step-nav no-print" id="stepNav" aria-label="Worksheet Sections"></nav>
+
+  <!-- ==================== INTRO ==================== -->
+  <section class="section active" id="sec-0" data-title="Introduction">
+    <div class="section-header">
+      <h2>Welcome to Unit 1: Writing Task 1</h2>
+      <span class="task-pill">Start Here</span>
+    </div>
+
+    <div class="info-grid">
+      <div class="field-group">
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" class="shiny-input" placeholder="Type your full name..." />
+      </div>
+      <div class="field-group">
+        <label for="studentDate">Date (Drop-down Calendar)</label>
+        <input type="date" id="studentDate" class="shiny-input" />
+      </div>
+    </div>
+
+    <!-- Image 1 ONLY in Introduction -->
+    <div class="img-card">
+      <img src="Image1.png" alt="Image 1 - Unit 1 Introduction" onerror="tryNextExt(this, 'Image1')" />
+    </div>
+
+    <div class="objectives-box">
+      <h3>IN THIS UNIT YOU WILL LEARN HOW TO</h3>
+      <ul>
+        <li>identify the main features of a line graph</li>
+        <li>achieve a high score for Task Achievement</li>
+        <li>describe and compare using adjectives and adverbs.</li>
+      </ul>
+    </div>
+
+    <p style="margin-top:10px; color: var(--text-muted);">
+      <strong>Pro Tip:</strong> Check your answers inside each task before moving on. Once you click <em>Check Answers</em>, your responses in that task are locked. You can check your results anytime using the <strong>Submit / Results</strong> button!
+    </p>
+
+    <div class="action-bar">
+      <div class="nav-group"></div>
+      <div class="nav-group">
+        <button type="button" class="btn btn-primary" onclick="goToSection(1)">Start Task 1 &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TASK 1 ==================== -->
+  <section class="section" id="sec-1" data-title="Task 1: Verb Tenses">
+    <div class="section-header">
+      <h2>Task 1: Describing Graphs with Verb Tenses</h2>
+      <span class="task-pill">Task 1</span>
+    </div>
+
+    <p>Using the verb <strong>to grow</strong> and the adverb <strong>rapidly</strong>, complete the sentences to describe the information in the graphs. Focus on the correct verb tense in each case, bearing in mind the time phrases you are given and the dates in the graph.</p>
+
+    <div class="img-grid-3">
+      <div class="img-card"><img src="Image2.png" alt="Image 2" onerror="tryNextExt(this, 'Image2')" /><div class="img-caption">Graph 1</div></div>
+      <div class="img-card"><img src="Image3.png" alt="Image 3" onerror="tryNextExt(this, 'Image3')" /><div class="img-caption">Graph 2</div></div>
+      <div class="img-card"><img src="Image4.png" alt="Image 4" onerror="tryNextExt(this, 'Image4')" /><div class="img-caption">Graph 3</div></div>
+    </div>
+    <div class="img-grid-2">
+      <div class="img-card"><img src="Image5.png" alt="Image 5" onerror="tryNextExt(this, 'Image5')" /><div class="img-caption">Graph 4</div></div>
+      <div class="img-card"><img src="Image6.png" alt="Image 6" onerror="tryNextExt(this, 'Image6')" /><div class="img-caption">Graph 5</div></div>
+    </div>
+
+    <div class="q-item">
+      <strong>1.</strong> Since five years ago, sales: <em>have grown rapidly</em> - to 90,000. <span style="color:#16a34a;font-weight:800;">(Example)</span>
+    </div>
+    <div class="q-item">
+      <strong>2.</strong> Between <input type="text" id="t1_2" class="answer-box inline" style="min-width:280px;" /> to 90,000.
+    </div>
+    <div class="q-item">
+      <strong>3.</strong> From 2020 to 2030 <input type="text" id="t1_3" class="answer-box inline" style="min-width:280px;" /> to 90,000.
+    </div>
+    <div class="q-item">
+      <strong>4.</strong> By the year 2000, <input type="text" id="t1_4" class="answer-box inline" style="min-width:280px;" /> to 90,000.
+    </div>
+    <div class="q-item">
+      <strong>5.</strong> By the year 2020, <input type="text" id="t1_5" class="answer-box inline" style="min-width:280px;" /> to 90,000.
+    </div>
+
+    <button type="button" class="btn btn-check" id="chk-1" onclick="checkTask1()">&#10004; Check Answers</button>
+    <div class="feedback" id="fb-1"></div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-navy" onclick="goToSection(0)">&larr; Previous</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(2)">Next: Task 2 &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ==================== TASK 2 ==================== -->
+  <section class="section" id="sec-2" data-title="Task 2: Building Sentences">
+    <div class="section-header">
+      <h2>Task 2: Combine Verbs, Adverbs &amp; Time Phrases</h2>
+      <span class="task-pill">Task 2</span>
+    </div>
+
+    <p>With a partner, make <strong>6 correct sentences</strong> using a verb from column 1, an adverb from column 2 and a time phrase from column 3.</p>
+    <div class="tip-box">
+      <strong>Example:</strong><br/>
+      Student A: <em>increase, slowly, by the year 2000</em><br/>
+      Student B: <em>By the year 2000, it had increased slowly to 90%.</em>
+    </div>
+
+    <table class="word-bank">
+      <thead>
+        <tr>
+          <th>Verb</th>
+          <th>Adverb</th>
+          <th>Time Phrase</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>increase</td><td>dramatically</td><td>by the year 2000</td></tr>
+        <tr><td>decrease</td><td>slowly</td><td>from 1995 to 2000</td></tr>
+        <tr><td>fall</td><td>sharply</td><td>for the next ten years</td></tr>
+        <tr><td>rise</td><td>consistently</td><td>between 2010 and now</td></tr>
+        <tr><td>climb</td><td>gradually</td><td>by the year 2030</td></tr>
+        <tr><td>drop</td><td>steadily</td><td>since 2016</td></tr>
+      </tbody>
+    </table>
+
+    <div id="t2-inputs">
+      <div class="q-item"><strong>Sentence 1:</strong><input type="text" id="t2_1" class="answer-box" placeholder="Write sentence 1 using a verb, adverb, and time phrase..." /></div>
+      <div class="q-item"><strong>Sentence 2:</strong><input type="text" id="t2_2" class="answer-box" placeholder="Write sentence 2..." /></div>
+      <div class="q-item"><strong>Sentence 3:</strong><input type="text" id="t2_3" class="answer-box" placeholder="Write sentence 3..." /></div>
+      <div class="q-item"><strong>Sentence 4:</strong><input type="text" id="t2_4" class="answer-box" placeholder="Write sentence 4..." /></div>
+      <div class="q-item"><strong>Sentence 5:</strong><input type="text" id="t2_5" class="answer-box" placeholder="Write sentence 5..." /></div>
+      <div class="q-item"><strong>Sentence 6:</strong><input type="text" id="t2_6" class="answer-box" placeholder="Write sentence 6..." /></div>
+    </div>
+
+    <button type="button" class="btn btn-check" id="chk-2" onclick="checkTask2()">&#10004; Check Answers</button>
+    <div class="feedback" id="fb-2"></div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-navy" onclick="goToSection(1)">&larr; Previous</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(3)">Next: Task 3 &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ==================== TASK 3 ==================== -->
+  <section class="section" id="sec-3" data-title="Task 3: Main Features">
+    <div class="section-header">
+      <h2>Task 3: Identify the Main Features</h2>
+      <span class="task-pill">Task 3</span>
+    </div>
+
+    <p>With a partner, make notes on the main features in this Task 1 line graph.<br/>
+    <em>The line graph below shows the main reasons people gave for moving away from a particular capital city to the countryside. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</em></p>
+
+    <div class="tip-box">
+      <strong>Exam Tip:</strong> As you look at a graph/table/chart for the first time, ask yourself:
+      <ul>
+        <li>Are there any common trends in the graphical information?</li>
+        <li>Does any of the information differ from the rest in an obvious and significant way? If so, how?</li>
+        <li>Is there anything that two or more categories have in common?</li>
+        <li>Is there anything that only happens once?</li>
+      </ul>
+    </div>
+
+    <div class="img-card">
+      <img src="Image7.png" alt="Image 7 - Moving away from capital city" onerror="tryNextExt(this, 'Image7')" />
+    </div>
+
+    <div class="q-item">
+      <label for="t3_notes"><strong>Your Notes on the Main Features:</strong></label>
+      <textarea id="t3_notes" class="answer-box" rows="5" placeholder="Write your key observations about overall trends, traffic, rising cost of living, and lifestyle..."></textarea>
+    </div>
+
+    <button type="button" class="btn btn-check" id="chk-3" onclick="checkTask3()">&#10004; Check Answers</button>
+    <div class="feedback" id="fb-3"></div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-navy" onclick="goToSection(2)">&larr; Previous</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(4)">Next: Task 4 &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ==================== TASK 4 ==================== -->
+  <section class="section" id="sec-4" data-title="Task 4: Critique Answer 1">
+    <div class="section-header">
+      <h2>Task 4: Evaluating Task Achievement</h2>
+      <span class="task-pill">Task 4</span>
+    </div>
+
+    <p>Look at this description of the line graph above. It would <strong>not</strong> get a good score for Task Achievement. Why not?</p>
+
+    <div class="passage">
+      <strong>Answer 1</strong><br/><br/>
+      The line graph illustrates the main reasons people gave for moving away from a capital city to the countryside.<br/><br/>
+      The main reason was traffic. In 1990, 66,000 people left the city because of this, followed by 85,000 in 2000. 70,000 left in 2010, so it actually went down in those last ten years.<br/><br/>
+      It was different for the other two reasons, which both started a lot lower than rising cost of living and both kept going up between 1990 and 2010. Subsequently, both categories saw large increases, with traffic first going up a lot between 1990 and 2000 and then even more clearly after that. Lifestyle went up to 30,000 initially, then up again until 2010.
+    </div>
+
+    <div class="q-item">
+      <label for="t4_notes"><strong>List the problems with Answer 1:</strong></label>
+      <textarea id="t4_notes" class="answer-box" rows="5" placeholder="Mention inaccurate data, missing data, missing conclusion, word count, etc..."></textarea>
+    </div>
+
+    <button type="button" class="btn btn-check" id="chk-4" onclick="checkTask4()">&#10004; Check Answers</button>
+    <div class="feedback" id="fb-4"></div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-navy" onclick="goToSection(3)">&larr; Previous</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(5)">Next: Task 5 &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ==================== TASK 5 ==================== -->
+  <section class="section" id="sec-5" data-title="Task 5: Match Comments">
+    <div class="section-header">
+      <h2>Task 5: Match Teacher’s Comments to Answer 2</h2>
+      <span class="task-pill">Task 5</span>
+    </div>
+
+    <p>The description from exercise 4 has been rewritten, but there is still room for improvement. Read it and match the teacher’s comments (<strong>A–D</strong>) to the numbered sections (<strong>1–4</strong>).</p>
+
+    <div class="passage">
+      <strong>Answer 2</strong><br/><br/>
+      The line graph sets out the main motivations people expressed for relocating to the countryside from the city in the years 1990, 2000 and 2010. The overall trend for the period is of an increase in the numbers moving away from the city.<br/><br/>
+      According to the graph, the main reason for relocation was the rising cost of living. In 1990, 65,000 people left the city because of this, then 85,000 left in 2000, then 80,000 people moved away in 2010, so it actually increased by 20,000 initially (between 1990 and 2000), before going down by 5,000 in those last ten years between 2000 and 2010 <strong>(1)</strong>. This drop of 5,000 could have been because people generally had less money in 2010 than they did in 2000, so they couldn’t afford to move. <strong>(2)</strong><br/><br/>
+      It was a different story for traffic and lifestyle. Both had the same number of city leavers at the start of the period. Subsequently, both categories saw increases, with traffic first going up by a large number between 1990 and 2000 and then even more steeply after that. Lifestyle leavers rose consistently over the whole period, going up to 30,000 initially, then up again to 2010. <strong>(3)</strong><br/><br/>
+      So, what does it all mean? For me, the answer is crystal clear. Overall, the graph shows that a huge number of people moved away from the city to the countryside in a twenty-year period. <strong>(4)</strong>
+    </div>
+
+    <div class="q-item">
+      <p><strong>A</strong> Don’t speculate — you shouldn’t suggest reasons for any change. All you need to do is report what you can see on the graph.</p>
+      <p><strong>B</strong> This section is too mechanical — avoid simply listing the changes to a single category like this. Focus more on highlighting the key figures and trends.</p>
+      <p><strong>C</strong> Better — you have included a conclusion this time, but it doesn’t really summarise the key features. Your tone here is inappropriate — it sounds like you’re writing a magazine article. Remember to keep the tone more formal and scientific.</p>
+      <p><strong>D</strong> This section makes its points more clearly but fails to include key data to demonstrate the points.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="field-group">
+        <label for="t5_1">Section (1):</label>
+        <select id="t5_1" class="answer-box">
+          <option value="">-- Select --</option>
+          <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="t5_2">Section (2):</label>
+        <select id="t5_2" class="answer-box">
+          <option value="">-- Select --</option>
+          <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="t5_3">Section (3):</label>
+        <select id="t5_3" class="answer-box">
+          <option value="">-- Select --</option>
+          <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="t5_4">Section (4):</label>
+        <select id="t5_4" class="answer-box">
+          <option value="">-- Select --</option>
+          <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-check" id="chk-5" onclick="checkTask5()">&#10004; Check Answers</button>
+    <div class="feedback" id="fb-5"></div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-navy" onclick="goToSection(4)">&larr; Previous</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(6)">Next: Task 6 &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ==================== TASK 6 ==================== -->
+  <section class="section" id="sec-6" data-title="Task 6: Best Conclusion">
+    <div class="section-header">
+      <h2>Task 6: Choose the Best Summary / Conclusion</h2>
+      <span class="task-pill">Task 6</span>
+    </div>
+
+    <p>With a partner, discuss which option works best as a summary/conclusion for this task. Give reasons.</p>
+
+    <label class="q-item" style="display:block; cursor:pointer;">
+      <input type="radio" name="t6_choice" value="A" /> <strong>A:</strong> To sum up, people left the city for three main reasons, all of which rose significantly between 1990 and 2000. Traffic changed the most rapidly, lifestyle changed the least, and rising cost of living was the only reason that went down.
+    </label>
+    <label class="q-item" style="display:block; cursor:pointer;">
+      <input type="radio" name="t6_choice" value="B" /> <strong>B:</strong> Overall, the graph suggests the number of people relocating to the countryside rose across the period. Cost of living was the main reason for relocation by some distance, despite a fall in numbers in the second half of the period. Traffic saw the greatest overall increase, with lifestyle seeing a relatively slow but steady rise.
+    </label>
+    <label class="q-item" style="display:block; cursor:pointer;">
+      <input type="radio" name="t6_choice" value="C" /> <strong>C:</strong> All in all, the rising cost of living rose from 65,000 to 85,000 and then 80,000, and was the highest of all three reasons. Traffic had the biggest increase from 20,000 up to 60,000, while lifestyle changed the least (20,000 / 30,000 / 40,000).
+    </label>
+
+    <div class="q-item">
+      <label for="t6_reason"><strong>Give your reasons:</strong></label>
+      <textarea id="t6_reason" class="answer-box" rows="3" placeholder="Explain why your chosen option is best..."></textarea>
+    </div>
+
+    <button type="button" class="btn btn-check" id="chk-6" onclick="checkTask6()">&#10004; Check Answers</button>
+    <div class="feedback" id="fb-6"></div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-navy" onclick="goToSection(5)">&larr; Previous</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(7)">Next: Task 7 &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ==================== TASK 7 ==================== -->
+  <section class="section" id="sec-7" data-title="Task 7: Adjectives">
+    <div class="section-header">
+      <h2>Task 7: Complete Notes with Adjectives</h2>
+      <span class="task-pill">Task 7</span>
+    </div>
+
+    <p>Look at these notes that another candidate made for this line graph, which helped them to write a more effective description. Complete the sentences with the adjectives in the box.</p>
+
+    <div class="word-chip-bank">
+      <span class="word-chip">Consistent</span>
+      <span class="word-chip">highest</span>
+      <span class="word-chip">joint-lowest</span>
+      <span class="word-chip">lowest</span>
+      <span class="word-chip">notable</span>
+      <span class="word-chip">overall</span>
+      <span class="word-chip">stable</span>
+    </div>
+
+    <div class="q-item">
+      <strong>Rising cost of living:</strong> the (1) <input type="text" id="t7_1" class="answer-box inline" /> point of any reason in any year (85,000 in 2000); the only one to decrease (to 80,000 in 2010)
+    </div>
+    <div class="q-item">
+      <strong>Traffic:</strong> greatest (2) <input type="text" id="t7_2" class="answer-box inline" /> rise (40,000); most (3) <input type="text" id="t7_3" class="answer-box inline" /> rise between 2000 and 2010 (25,000)
+    </div>
+    <div class="q-item">
+      <strong>Lifestyle:</strong> Most (4) <input type="text" id="t7_4" class="answer-box inline" /> and (5) <input type="text" id="t7_5" class="answer-box inline" /> increase (only 20,000); remained the (6) <input type="text" id="t7_6" class="answer-box inline" /> of all three reasons
+    </div>
+    <div class="q-item">
+      <strong>Traffic and Lifestyle:</strong> (7) <input type="text" id="t7_7" class="answer-box inline" /> in the first year presented (20,000 in 1990)
+    </div>
+
+    <button type="button" class="btn btn-check" id="chk-7" onclick="checkTask7()">&#10004; Check Answers</button>
+    <div class="feedback" id="fb-7"></div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-navy" onclick="goToSection(6)">&larr; Previous</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(8)">Next: Task 8 &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ==================== TASK 8 ==================== -->
+  <section class="section" id="sec-8" data-title="Task 8: Adverbs">
+    <div class="section-header">
+      <h2>Task 8: Appropriate vs. Inappropriate Adverbs</h2>
+      <span class="task-pill">Task 8</span>
+    </div>
+
+    <p>Look at the following adverbs which describe the manner of change. Click/select the <strong>4 adverbs that would be INAPPROPRIATE</strong> for a Task 1 answer.</p>
+
+    <div class="adverb-grid" id="adverbGrid"></div>
+
+    <button type="button" class="btn btn-check" id="chk-8" onclick="checkTask8()">&#10004; Check Answers</button>
+    <div class="feedback" id="fb-8"></div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-navy" onclick="goToSection(7)">&larr; Previous</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(9)">Next: Task 9 &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ==================== TASK 9 ==================== -->
+  <section class="section" id="sec-9" data-title="Task 9: Line Appearance">
+    <div class="section-header">
+      <h2>Task 9: Describing How Lines Appear</h2>
+      <span class="task-pill">Task 9</span>
+    </div>
+
+    <p>For the adverbs in exercise 8 that are appropriate for a Task 1 answer, describe how you would expect the line to appear on the graph.</p>
+    <p><strong>Example:</strong> <em>steadily = the line went up or down at a constant rate without many fluctuations</em></p>
+
+    <div id="t9-list">
+      <div class="q-item"><strong>inconsistently:</strong><input type="text" id="t9_1" class="answer-box" placeholder="Describe how the line appears..." /></div>
+      <div class="q-item"><strong>significantly:</strong><input type="text" id="t9_2" class="answer-box" placeholder="Describe how the line appears..." /></div>
+      <div class="q-item"><strong>progressively:</strong><input type="text" id="t9_3" class="answer-box" placeholder="Describe how the line appears..." /></div>
+      <div class="q-item"><strong>noticeably:</strong><input type="text" id="t9_4" class="answer-box" placeholder="Describe how the line appears..." /></div>
+      <div class="q-item"><strong>gradually:</strong><input type="text" id="t9_5" class="answer-box" placeholder="Describe how the line appears..." /></div>
+      <div class="q-item"><strong>sharply:</strong><input type="text" id="t9_6" class="answer-box" placeholder="Describe how the line appears..." /></div>
+      <div class="q-item"><strong>markedly:</strong><input type="text" id="t9_7" class="answer-box" placeholder="Describe how the line appears..." /></div>
+      <div class="q-item"><strong>abruptly:</strong><input type="text" id="t9_8" class="answer-box" placeholder="Describe how the line appears..." /></div>
+    </div>
+
+    <button type="button" class="btn btn-check" id="chk-9" onclick="checkTask9()">&#10004; Check Answers</button>
+    <div class="feedback" id="fb-9"></div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-navy" onclick="goToSection(8)">&larr; Previous</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(10)">Next: Task 10 &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ==================== TASK 10 ==================== -->
+  <section class="section" id="sec-10" data-title="Task 10: Word Forms">
+    <div class="section-header">
+      <h2>Task 10: Transforming Sentence Structures</h2>
+      <span class="task-pill">Task 10</span>
+    </div>
+
+    <p>Change the underlined words in the sentences into the form given in brackets and then rewrite the sentences. The first one has been done for you.</p>
+
+    <div class="q-item">
+      <strong>1.</strong> The category of ‘Lifestyle’ <u>increased the most consistently and stably</u>. <em>(adjective + noun)</em><br/>
+      <span style="color:#16a34a; font-weight:700;">&rarr; The most consistent and stable increase was seen in the category of ‘Lifestyle’.</span>
+    </div>
+    <div class="q-item">
+      <strong>2.</strong> Traffic <u>rose steadily</u> as a reason for moving to the countryside between 1990 and 2000 ... <em>(adjective + noun)</em>
+      <input type="text" id="t10_2" class="answer-box" placeholder="Rewrite sentence 2..." />
+    </div>
+    <div class="q-item">
+      <strong>3.</strong> ... but then there was a <u>marked increase</u> between 2000 and 2010. <em>(verb + adverb)</em>
+      <input type="text" id="t10_3" class="answer-box" placeholder="Rewrite sentence 3..." />
+    </div>
+    <div class="q-item">
+      <strong>4.</strong> The number of people moving to the countryside for lifestyle reasons <u>grew consistently</u> across the whole period shown in the graph. <em>(adjective + noun)</em>
+      <input type="text" id="t10_4" class="answer-box" placeholder="Rewrite sentence 4..." />
+    </div>
+
+    <button type="button" class="btn btn-check" id="chk-10" onclick="checkTask10()">&#10004; Check Answers</button>
+    <div class="feedback" id="fb-10"></div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-navy" onclick="goToSection(9)">&larr; Previous</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(11)">Next: Task 11 &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ==================== TASK 11 ==================== -->
+  <section class="section" id="sec-11" data-title="Task 11: Writing Task 1">
+    <div class="section-header">
+      <h2>Task 11: Full IELTS Writing Task 1</h2>
+      <span class="task-pill">Task 11</span>
+    </div>
+
+    <p>Use the information and language from this lesson to answer this Writing Task 1. You should spend about 20 minutes on this task.</p>
+    <p><em>The line chart below shows the results of a survey giving the reasons why people moved to the capital city of a particular country. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.</em></p>
+
+    <div class="img-card">
+      <img src="Image8.png" alt="Image 8 - Reasons for moving to capital city" onerror="tryNextExt(this, 'Image8')" />
+    </div>
+
+    <div class="q-item">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <label for="t11_essay"><strong>Your Writing Task 1 Response:</strong></label>
+        <span id="wordCountBadge" style="font-weight:800; color:var(--bears-orange);">Words: 0 / 150</span>
+      </div>
+      <textarea id="t11_essay" class="answer-box" rows="10" oninput="updateWordCount()" placeholder="Write at least 150 words summarising the main features and making comparisons..."></textarea>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+      <button type="button" class="btn btn-check" id="chk-11" onclick="checkTask11()">&#10004; Check Writing</button>
+      <button type="button" class="btn btn-navy" id="toggleSampleBtn" onclick="toggleSampleAnswer()">👁 Show Sample Answer</button>
+    </div>
+
+    <div class="sample-panel" id="samplePanel">
+      <h3 style="margin-top:0; color:var(--bears-orange);">Sample Answer</h3>
+      <p style="margin-bottom:8px;">The line graph sets out the key motivations for people relocating to the capital of a specific country between 2000 and 2015.</p>
+      <p style="margin-bottom:8px;">Moving for the purpose of study saw the greatest rise overall, with a jump of approximately 62,000. It rose considerably in two periods – from 2000 to 2005 (by 22,000), and then again from 2010 to 2015 (by 33,000), with a more gentle growth of around 7,000 in between.</p>
+      <p style="margin-bottom:8px;">Elsewhere, the figure of people relocating for work began at 61,000 in 2000, then peaked at 92,000 in 2010 – the highest of any reason, in any year – before finishing as the joint-highest in 2015 (87,000 – on a level with those relocating in order to study). Notably, this category was the only one of the four that underwent a downturn.</p>
+      <p>Turning to ‘adventure’, this category rose the most stably and steadily of all four categories, from 11,000 to 15,000 over the fifteen-year period. Meanwhile, the number of people relocating for ‘family and friends’ reasons climbed gently in the first five years (12,000 to 14,000), followed by an upswing to 22,000, before eventually levelling off at around 23,000 in 2015.</p>
+    </div>
+
+    <div class="feedback" id="fb-11"></div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-navy" onclick="goToSection(10)">&larr; Previous</button>
+      <button type="button" class="btn btn-success" onclick="submitWorksheet()">🏁 Submit &amp; View Results</button>
+    </div>
+  </section>
+
+  <!-- ==================== RESULTS ==================== -->
+  <section class="section" id="sec-results" data-title="Results & Feedback">
+    <div class="section-header">
+      <div>
+        <h2>Results &amp; Performance Dashboard</h2>
+        <div id="resultStudentMeta" style="font-weight:700; color:var(--text-muted); margin-top:4px;"></div>
+      </div>
+      <div style="display:flex; gap:10px;" class="no-print">
+        <button type="button" class="btn btn-primary" onclick="printResults()">🖨 Print Results</button>
+      </div>
+    </div>
+
+    <div class="results-hero">
+      <div class="stat-card">
+        <div class="stat-big" id="resOverallPct">0%</div>
+        <div><strong>Overall Score</strong></div>
+        <div id="resPointsText" style="font-size:0.9rem; color:var(--text-muted);">0 / 0 points</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-big" id="resBandText" style="color:#2563eb;">Band --</div>
+        <div><strong>Estimated Feedback</strong></div>
+        <div id="resMessage" style="font-size:0.9rem; color:var(--text-muted);"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-big" id="resTasksDone" style="color:#16a34a;">0 / 11</div>
+        <div><strong>Tasks Checked</strong></div>
+        <div style="font-size:0.9rem; color:var(--text-muted);">Completed &amp; graded</div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-box">
+        <h3 style="margin-top:0;">Colorful Task Score Breakdown</h3>
+        <div id="barChartContainer"></div>
+      </div>
+      <div class="chart-box" style="text-align:center;">
+        <h3 style="margin-top:0;">Overall Mastery Donut Chart</h3>
+        <svg id="donutSvg" viewBox="0 0 220 220" width="210" height="210" aria-label="Overall Score Chart"></svg>
+        <div id="donutLegend" style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; font-size:0.85rem; font-weight:700; margin-top:8px;"></div>
+      </div>
+    </div>
+
+    <div class="chart-box" style="margin-top:16px;">
+      <h3 style="margin-top:0;">Activity-by-Activity Summary</h3>
+      <div id="activityTableWrap" style="overflow-x:auto;"></div>
+    </div>
+
+    <h3 style="margin-top:22px;">8 Specific Recommendations Based on Your Results</h3>
+    <div class="rec-list" id="recommendationsList"></div>
+
+    <div class="action-bar no-print">
+      <button type="button" class="btn btn-navy" onclick="goToSection(11)">&larr; Back to Task 11</button>
+      <button type="button" class="btn btn-primary" onclick="printResults()">🖨 Print Results</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  // ===== State =====
+  const TOTAL_SECTIONS = 13; // 0 intro, 1..11 tasks, 12 results
+  const sectionIds = [
+    'sec-0','sec-1','sec-2','sec-3','sec-4','sec-5','sec-6',
+    'sec-7','sec-8','sec-9','sec-10','sec-11','sec-results'
+  ];
+  const shortLabels = ['Intro','T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','Results'];
+  let currentSection = 0;
+
+  const taskResults = {
+    1: { name: 'Task 1: Verb Tenses', score: 0, max: 4, checked: false },
+    2: { name: 'Task 2: Building Sentences', score: 0, max: 6, checked: false },
+    3: { name: 'Task 3: Main Features Notes', score: 0, max: 4, checked: false },
+    4: { name: 'Task 4: Critique Answer 1', score: 0, max: 4, checked: false },
+    5: { name: 'Task 5: Match Comments', score: 0, max: 4, checked: false },
+    6: { name: 'Task 6: Best Conclusion', score: 0, max: 2, checked: false },
+    7: { name: 'Task 7: Adjective Notes', score: 0, max: 7, checked: false },
+    8: { name: 'Task 8: Inappropriate Adverbs', score: 0, max: 4, checked: false },
+    9: { name: 'Task 9: Line Descriptions', score: 0, max: 8, checked: false },
+    10: { name: 'Task 10: Word Forms', score: 0, max: 3, checked: false },
+    11: { name: 'Task 11: Writing Task 1', score: 0, max: 4, checked: false }
+  };
+
+  // Image extension fallback helper
+  const exts = ['.jpg', '.jpeg', '.webp', '.svg'];
+  function tryNextExt(img, baseName) {
+    let idx = parseInt(img.dataset.extIdx || '0', 10);
+    if (idx < exts.length) {
+      img.dataset.extIdx = String(idx + 1);
+      img.src = baseName + exts[idx];
+    } else {
+      img.onerror = null;
+      img.style.display = 'none';
+      const note = document.createElement('div');
+      note.style.padding = '18px';
+      note.style.color = '#0B162A';
+      note.style.fontWeight = '700';
+      note.textContent = `[Place ${baseName}.png or ${baseName}.jpg in the same folder as this HTML file]`;
+      img.parentNode.appendChild(note);
+    }
+  }
+
+  // ===== Init =====
+  window.addEventListener('DOMContentLoaded', () => {
+    const dateInput = document.getElementById('studentDate');
+    if (dateInput && !dateInput.value) {
+      dateInput.value = new Date().toISOString().split('T')[0];
+    }
+    buildStepNav();
+    buildTask8Adverbs();
+    updateProgress();
+  });
+
+  function buildStepNav() {
+    const nav = document.getElementById('stepNav');
+    nav.innerHTML = '';
+    shortLabels.forEach((lbl, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'step-dot' + (idx === currentSection ? ' current' : '');
+      if (idx >= 1 && idx <= 11 && taskResults[idx].checked) btn.classList.add('done');
+      btn.textContent = lbl;
+      btn.onclick = () => {
+        if (idx === 12) submitWorksheet();
+        else goToSection(idx);
+      };
+      nav.appendChild(btn);
+    });
+  }
+
+  function goToSection(idx) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(sectionIds[idx]);
+    if (target) target.classList.add('active');
+    currentSection = idx;
+    buildStepNav();
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateProgress() {
+    const checkedCount = Object.values(taskResults).filter(t => t.checked).length;
+    const pct = Math.round(((currentSection + 1) / TOTAL_SECTIONS) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    const title = document.getElementById(sectionIds[currentSection]).dataset.title || '';
+    document.getElementById('progressLabel').textContent = `Section ${currentSection + 1} of ${TOTAL_SECTIONS}: ${title}`;
+    document.getElementById('checkedCountLabel').textContent = `${checkedCount} / 11 Tasks Checked`;
+  }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+    if (html.getAttribute('data-theme') === 'light') {
+      html.setAttribute('data-theme', 'dark');
+      btn.textContent = '☀️ Light Mode';
+    } else {
+      html.setAttribute('data-theme', 'light');
+      btn.textContent = '🌙 Dark Mode';
+    }
+  }
+
+  function lockElement(id) {
+    const el = document.getElementById(id);
+    if (el) el.disabled = true;
+  }
+
+  function showFeedback(id, html, isGood) {
+    const fb = document.getElementById(id);
+    fb.innerHTML = html;
+    fb.className = 'feedback show ' + (isGood ? 'correct' : 'wrong');
+  }
+
+  function norm(s) {
+    return (s || '').toLowerCase().trim().replace(/\s+/g, ' ');
+  }
+
+  // ===== Task 1 =====
+  function checkTask1() {
+    if (taskResults[1].checked) return;
+    const checks = [
+      { id: 't1_2', fn: v => v.includes('1980') && v.includes('1990') && v.includes('grew') && v.includes('rapidly') },
+      { id: 't1_3', fn: v => (v.includes('will') || v.includes('predicted') || v.includes('expected')) && v.includes('grow') && v.includes('rapidly') },
+      { id: 't1_4', fn: v => v.includes('had') && v.includes('grown') && v.includes('rapidly') },
+      { id: 't1_5', fn: v => v.includes('will have') && v.includes('grown') && v.includes('rapidly') }
+    ];
+    let score = 0;
+    checks.forEach(c => {
+      const el = document.getElementById(c.id);
+      const ok = c.fn(norm(el.value));
+      if (ok) score++;
+      el.classList.add(ok ? 'is-correct' : 'is-wrong');
+      el.disabled = true;
+    });
+    taskResults[1].score = score;
+    taskResults[1].checked = true;
+    lockElement('chk-1');
+    showFeedback('fb-1', `
+      <strong>Score: ${score} / 4</strong><br/>
+      <strong>Suggested answers:</strong><br/>
+      2. Between <em>1980 and 1990 sales grew rapidly</em> to 90,000.<br/>
+      3. From 2020 to 2030 <em>sales will / are predicted to / are expected to grow rapidly</em> to 90,000.<br/>
+      4. By the year 2000, <em>sales had grown rapidly</em> to 90,000.<br/>
+      5. By the year 2020, <em>sales will have grown rapidly</em> to 90,000.
+    `, score >= 3);
+    buildStepNav(); updateProgress();
+  }
+
+  // ===== Task 2 =====
+  function checkTask2() {
+    if (taskResults[2].checked) return;
+    const verbs = ['increase','decrease','fall','rise','climb','drop','increased','decreased','fell','risen','rose','climbed','dropped'];
+    const adverbs = ['dramatically','slowly','sharply','consistently','gradually','steadily'];
+    const times = ['2000','1995','next ten years','2010','now','2030','since 2016','2016'];
+    let score = 0;
+    for (let i = 1; i <= 6; i++) {
+      const el = document.getElementById('t2_' + i);
+      const v = norm(el.value);
+      const ok = v.length >= 12 &&
+        verbs.some(w => v.includes(w)) &&
+        adverbs.some(w => v.includes(w)) &&
+        times.some(w => v.includes(w));
+      if (ok) score++;
+      el.classList.add(ok ? 'is-correct' : 'is-wrong');
+      el.disabled = true;
+    }
+    taskResults[2].score = score;
+    taskResults[2].checked = true;
+    lockElement('chk-2');
+    showFeedback('fb-2', `
+      <strong>Score: ${score} / 6 sentences include a verb, adverb, and time phrase from the table.</strong><br/>
+      <em>Example check:</em> “By the year 2000, it had increased slowly to 90%.” / “From 1995 to 2000, sales fell sharply.”
+    `, score >= 4);
+    buildStepNav(); updateProgress();
+  }
+
+  // ===== Task 3 =====
+  function checkTask3() {
+    if (taskResults[3].checked) return;
+    const el = document.getElementById('t3_notes');
+    const v = norm(el.value);
+    const keys = ['ris', 'traffic', 'cost', 'lifestyle'];
+    let score = keys.filter(k => v.includes(k)).length;
+    el.classList.add(score >= 3 ? 'is-correct' : 'is-wrong');
+    el.disabled = true;
+    taskResults[3].score = score;
+    taskResults[3].checked = true;
+    lockElement('chk-3');
+    showFeedback('fb-3', `
+      <strong>Notes Score: ${score} / 4 key features mentioned.</strong><br/>
+      <strong>Suggested answers:</strong>
+      <ul style="margin-left:18px; margin-top:6px;">
+        <li>All three reasons have risen over the period. Overall, the number of people moving away from the capital city is on the up.</li>
+        <li>Traffic saw the steepest rise, particularly from 2000 to 2010.</li>
+        <li>Rising cost of living rose the least over the whole period and was the only one to show any fall (2000–2010), yet it remained the main reason by a significant margin.</li>
+        <li>The increase in people leaving for lifestyle reasons was steady across the whole period but relatively low.</li>
+      </ul>
+    `, score >= 3);
+    buildStepNav(); updateProgress();
+  }
+
+  // ===== Task 4 =====
+  function checkTask4() {
+    if (taskResults[4].checked) return;
+    const el = document.getElementById('t4_notes');
+    const v = norm(el.value);
+    let score = 0;
+    if (v.includes('data') || v.includes('incorrect') || v.includes('traffic') || v.includes('70,000') || v.includes('66,000')) score++;
+    if (v.includes('no data') || v.includes('support') || v.includes('third paragraph') || v.includes('figures')) score++;
+    if (v.includes('conclu') || v.includes('summary') || v.includes('overview')) score++;
+    if (v.includes('150') || v.includes('short') || v.includes('words') || v.includes('length')) score++;
+    el.classList.add(score >= 2 ? 'is-correct' : 'is-wrong');
+    el.disabled = true;
+    taskResults[4].score = score;
+    taskResults[4].checked = true;
+    lockElement('chk-4');
+    showFeedback('fb-4', `
+      <strong>Score: ${score} / 4 key flaws identified.</strong><br/>
+      <strong>Suggested answers:</strong>
+      <ul style="margin-left:18px; margin-top:6px;">
+        <li>Some of the data and categories are incorrectly reported (Incorrect: The main reason was traffic; 70,000 left in 2010).</li>
+        <li>The third paragraph does not include any data to support its arguments.</li>
+        <li>There is no concluding paragraph.</li>
+        <li>The answer is considerably less than 150 words.</li>
+      </ul>
+    `, score >= 2);
+    buildStepNav(); updateProgress();
+  }
+
+  // ===== Task 5 =====
+  function checkTask5() {
+    if (taskResults[5].checked) return;
+    const key = { t5_1: 'B', t5_2: 'A', t5_3: 'D', t5_4: 'C' };
+    let score = 0;
+    Object.keys(key).forEach(id => {
+      const el = document.getElementById(id);
+      const ok = el.value === key[id];
+      if (ok) score++;
+      el.classList.add(ok ? 'is-correct' : 'is-wrong');
+      el.disabled = true;
+    });
+    taskResults[5].score = score;
+    taskResults[5].checked = true;
+    lockElement('chk-5');
+    showFeedback('fb-5', `<strong>Score: ${score} / 4</strong><br/>Answer Key: <strong>1. B &nbsp;|&nbsp; 2. A &nbsp;|&nbsp; 3. D &nbsp;|&nbsp; 4. C</strong>`, score >= 3);
+    buildStepNav(); updateProgress();
+  }
+
+  // ===== Task 6 =====
+  function checkTask6() {
+    if (taskResults[6].checked) return;
+    const sel = document.querySelector('input[name="t6_choice"]:checked');
+    const reasonEl = document.getElementById('t6_reason');
+    let score = 0;
+    if (sel && sel.value === 'B') score += 1;
+    if (norm(reasonEl.value).length >= 12) score += 1;
+    document.querySelectorAll('input[name="t6_choice"]').forEach(r => r.disabled = true);
+    reasonEl.disabled = true;
+    reasonEl.classList.add(score >= 1 ? 'is-correct' : 'is-wrong');
+    taskResults[6].score = score;
+    taskResults[6].checked = true;
+    lockElement('chk-6');
+    showFeedback('fb-6', `
+      <strong>Score: ${score} / 2</strong><br/>
+      <strong>A:</strong> Not good — incorrect period (‘1990 and 2000’ instead of 1990 and 2010), and lifestyle did not change the least.<br/>
+      <strong>B:</strong> <strong>Best conclusion!</strong> Less mechanical, summarizes main features, and notes what happened by the end of the period.<br/>
+      <strong>C:</strong> Worst conclusion — repeats specific data from the body instead of stepping back to summarize main trends.
+    `, sel && sel.value === 'B');
+    buildStepNav(); updateProgress();
+  }
+
+  // ===== Task 7 =====
+  function checkTask7() {
+    if (taskResults[7].checked) return;
+    const key = {
+      t7_1: 'highest',
+      t7_2: 'overall',
+      t7_3: 'notable',
+      t7_4: 'consistent',
+      t7_5: 'stable',
+      t7_6: 'lowest',
+      t7_7: 'joint-lowest'
+    };
+    let score = 0;
+    Object.keys(key).forEach(id => {
+      const el = document.getElementById(id);
+      const ok = norm(el.value) === key[id];
+      if (ok) score++;
+      el.classList.add(ok ? 'is-correct' : 'is-wrong');
+      el.disabled = true;
+    });
+    taskResults[7].score = score;
+    taskResults[7].checked = true;
+    lockElement('chk-7');
+    showFeedback('fb-7', `
+      <strong>Score: ${score} / 7</strong><br/>
+      Answer Key: 1. <strong>highest</strong> &bull; 2. <strong>overall</strong> &bull; 3. <strong>notable</strong> &bull; 4. <strong>consistent</strong> &bull; 5. <strong>stable</strong> &bull; 6. <strong>lowest</strong> &bull; 7. <strong>joint-lowest</strong>
+    `, score >= 5);
+    buildStepNav(); updateProgress();
+  }
+
+  // ===== Task 8 =====
+  const allAdverbs = [
+    'abruptly','markedly','sharply','steadily','amazingly',
+    'noticeably','shockingly','gradually','predictably',
+    'significantly','inconsistently','progressively','surprisingly'
+  ];
+  const badAdverbs = ['amazingly','shockingly','surprisingly','predictably'];
+  const selectedAdverbs = new Set();
+
+  function buildTask8Adverbs() {
+    const grid = document.getElementById('adverbGrid');
+    grid.innerHTML = '';
+    allAdverbs.forEach(adv => {
+      const tile = document.createElement('div');
+      tile.className = 'adverb-tile';
+      tile.dataset.adv = adv;
+      tile.textContent = adv;
+      tile.onclick = () => {
+        if (taskResults[8].checked) return;
+        if (selectedAdverbs.has(adv)) {
+          selectedAdverbs.delete(adv);
+          tile.classList.remove('selected');
+        } else {
+          selectedAdverbs.add(adv);
+          tile.classList.add('selected');
+        }
+      };
+      grid.appendChild(tile);
+    });
+  }
+
+  function checkTask8() {
+    if (taskResults[8].checked) return;
+    let score = 0;
+    document.querySelectorAll('.adverb-tile').forEach(tile => {
+      const adv = tile.dataset.adv;
+      const isBad = badAdverbs.includes(adv);
+      const isSel = selectedAdverbs.has(adv);
+      if (isBad && isSel) {
+        score++;
+        tile.classList.add('is-correct');
+      } else if (isBad && !isSel) {
+        tile.classList.add('is-wrong');
+      } else if (!isBad && isSel) {
+        tile.classList.add('is-wrong');
+      }
+      tile.style.cursor = 'not-allowed';
+    });
+    taskResults[8].score = score;
+    taskResults[8].checked = true;
+    lockElement('chk-8');
+    showFeedback('fb-8', `
+      <strong>Score: ${score} / 4 inappropriate adverbs found.</strong><br/>
+      <strong>Inappropriate for Task 1:</strong> amazingly, shockingly, surprisingly, predictably.<br/>
+      <em>Note:</em> <strong>significantly</strong> and <strong>noticeably</strong> are arguably subjective, but used accurately they work well in comparisons.
+    `, score >= 3);
+    buildStepNav(); updateProgress();
+  }
+
+  // ===== Task 9 =====
+  function checkTask9() {
+    if (taskResults[9].checked) return;
+    let score = 0;
+    for (let i = 1; i <= 8; i++) {
+      const el = document.getElementById('t9_' + i);
+      const ok = norm(el.value).length >= 8;
+      if (ok) score++;
+      el.classList.add(ok ? 'is-correct' : 'is-wrong');
+      el.disabled = true;
+    }
+    taskResults[9].score = score;
+    taskResults[9].checked = true;
+    lockElement('chk-9');
+    showFeedback('fb-9', `
+      <strong>Score: ${score} / 8 descriptions completed.</strong><br/>
+      <strong>Suggested descriptions:</strong>
+      <ul style="margin-left:18px; margin-top:6px;">
+        <li><strong>inconsistently:</strong> changes without an obvious pattern</li>
+        <li><strong>significantly:</strong> marked or major change, often compared to another line</li>
+        <li><strong>progressively:</strong> slow and consistent change</li>
+        <li><strong>noticeably:</strong> clearly visible change, especially vs. another line</li>
+        <li><strong>gradually:</strong> slow tendency to change</li>
+        <li><strong>sharply:</strong> fast and dramatic change</li>
+        <li><strong>markedly:</strong> clearly visible change, especially vs. another line</li>
+        <li><strong>abruptly:</strong> fast and dramatic change</li>
+      </ul>
+    `, score >= 6);
+    buildStepNav(); updateProgress();
+  }
+
+  // ===== Task 10 =====
+  function checkTask10() {
+    if (taskResults[10].checked) return;
+    const checks = [
+      { id: 't10_2', fn: v => v.includes('steady') && v.includes('rise') },
+      { id: 't10_3', fn: v => v.includes('increased') && v.includes('markedly') },
+      { id: 't10_4', fn: v => v.includes('consistent') && v.includes('growth') }
+    ];
+    let score = 0;
+    checks.forEach(c => {
+      const el = document.getElementById(c.id);
+      const ok = c.fn(norm(el.value));
+      if (ok) score++;
+      el.classList.add(ok ? 'is-correct' : 'is-wrong');
+      el.disabled = true;
+    });
+    taskResults[10].score = score;
+    taskResults[10].checked = true;
+    lockElement('chk-10');
+    showFeedback('fb-10', `
+      <strong>Score: ${score} / 3</strong><br/>
+      <strong>Sample answers:</strong><br/>
+      2. Traffic experienced a <strong>steady rise</strong> as a reason for moving to the countryside between 1990 and 2000.<br/>
+      3. ... but then <strong>increased markedly</strong> between 2000 and 2010.<br/>
+      4. The number of people moving to the countryside for lifestyle reasons saw a <strong>consistent growth</strong> across the whole period shown in the graph.
+    `, score >= 2);
+    buildStepNav(); updateProgress();
+  }
+
+  // ===== Task 11 =====
+  function countWords(text) {
+    const t = (text || '').trim();
+    return t ? t.split(/\s+/).length : 0;
+  }
+
+  function updateWordCount() {
+    const n = countWords(document.getElementById('t11_essay').value);
+    const badge = document.getElementById('wordCountBadge');
+    badge.textContent = `Words: ${n} / 150`;
+    badge.style.color = n >= 150 ? '#16a34a' : 'var(--bears-orange)';
+  }
+
+  function toggleSampleAnswer() {
+    const p = document.getElementById('samplePanel');
+    const b = document.getElementById('toggleSampleBtn');
+    const showing = p.classList.toggle('show');
+    b.textContent = showing ? '🙈 Hide Sample Answer' : '👁 Show Sample Answer';
+  }
+
+  function checkTask11() {
+    if (taskResults[11].checked) return;
+    const el = document.getElementById('t11_essay');
+    const v = norm(el.value);
+    const wc = countWords(el.value);
+    let score = 0;
+    if (wc >= 150) score += 2;
+    else if (wc >= 60) score += 1;
+    if (v.includes('study') && v.includes('work')) score += 1;
+    if (v.includes('adventure') || v.includes('family')) score += 1;
+    el.classList.add(score >= 3 ? 'is-correct' : 'is-wrong');
+    el.disabled = true;
+    taskResults[11].score = score;
+    taskResults[11].checked = true;
+    lockElement('chk-11');
+    showFeedback('fb-11', `
+      <strong>Writing Checklist Score: ${score} / 4</strong> (Word count: <strong>${wc}</strong> words).<br/>
+      Use the <em>Show Sample Answer</em> button to compare your structure, comparisons, and vocabulary with the model response.
+    `, score >= 3);
+    buildStepNav(); updateProgress();
+  }
+
+  // ===== Submit & Results Dashboard =====
+  function submitWorksheet() {
+    const name = document.getElementById('studentName').value.trim() || 'Student';
+    const date = document.getElementById('studentDate').value || 'Not selected';
+    document.getElementById('resultStudentMeta').textContent = `Student: ${name}  •  Date: ${date}`;
+
+    let totalScore = 0, totalMax = 0, checkedCount = 0;
+    const palette = ['#C83803','#00b4ff','#22c55e','#f59e0b','#8b5cf6','#ec4899','#14b8a6','#3b82f6','#ef4444','#f97316','#06b6d4'];
+
+    const barContainer = document.getElementById('barChartContainer');
+    barContainer.innerHTML = '';
+
+    let tableHTML = `<table class="word-bank"><thead><tr><th>Activity</th><th>Status</th><th>Score</th><th>%</th></tr></thead><tbody>`;
+
+    Object.keys(taskResults).forEach((k, idx) => {
+      const t = taskResults[k];
+      totalScore += t.score;
+      totalMax += t.max;
+      if (t.checked) checkedCount++;
+      const pct = t.max ? Math.round((t.score / t.max) * 100) : 0;
+
+      // Colorful horizontal bar
+      const row = document.createElement('div');
+      row.className = 'bar-row';
+      row.innerHTML = `
+        <div class="bar-label">Task ${k}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${palette[idx % palette.length]};"></div></div>
+        <div class="bar-val">${pct}%</div>
+      `;
+      barContainer.appendChild(row);
+
+      tableHTML += `<tr>
+        <td><strong>${t.name}</strong></td>
+        <td>${t.checked ? '✅ Checked' : '⏳ Not checked'}</td>
+        <td>${t.score} / ${t.max}</td>
+        <td><strong>${pct}%</strong></td>
+      </tr>`;
+    });
+    tableHTML += `</tbody></table>`;
+    document.getElementById('activityTableWrap').innerHTML = tableHTML;
+
+    const overallPct = totalMax ? Math.round((totalScore / totalMax) * 100) : 0;
+    document.getElementById('resOverallPct').textContent = overallPct + '%';
+    document.getElementById('resPointsText').textContent = `${totalScore} / ${totalMax} points`;
+    document.getElementById('resTasksDone').textContent = `${checkedCount} / 11`;
+
+    let band = 'Keep Practicing', msg = 'Complete more tasks to boost your score!';
+    if (overallPct >= 85) { band = 'Band 8.0+'; msg = 'Outstanding mastery of IELTS Writing Task 1!'; }
+    else if (overallPct >= 70) { band = 'Band 7.0'; msg = 'Great job! Refine a few details for a top band.'; }
+    else if (overallPct >= 55) { band = 'Band 6.0'; msg = 'Solid foundation. Review the recommendations below.'; }
+    else if (overallPct >= 40) { band = 'Band 5.0'; msg = 'Good start—focus on grammar, data accuracy, and structure.'; }
+    document.getElementById('resBandText').textContent = band;
+    document.getElementById('resMessage').textContent = msg;
+
+    // Donut SVG Chart
+    renderDonut(overallPct);
+
+    // 8 Specific Recommendations based on user answers/results
+    const recs = buildRecommendations(overallPct, checkedCount);
+    const recWrap = document.getElementById('recommendationsList');
+    recWrap.innerHTML = '';
+    recs.forEach((txt, i) => {
+      const div = document.createElement('div');
+      div.className = 'rec-item';
+      div.innerHTML = `<span class="rec-num">Recommendation ${i + 1}</span><p style="font-size:0.93rem;">${txt}</p>`;
+      recWrap.appendChild(div);
+    });
+
+    goToSection(12);
+  }
+
+  function renderDonut(pct) {
+    const svg = document.getElementById('donutSvg');
+    const r = 78;
+    const c = 2 * Math.PI * r;
+    const earned = (pct / 100) * c;
+    const remain = c - earned;
+    svg.innerHTML = `
+      <circle cx="110" cy="110" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="26"></circle>
+      <circle cx="110" cy="110" r="${r}" fill="none" stroke="#C83803" stroke-width="26"
+        stroke-dasharray="${earned} ${remain}" transform="rotate(-90 110 110)" stroke-linecap="round"></circle>
+      <text x="110" y="106" text-anchor="middle" font-size="30" font-weight="900" fill="currentColor">${pct}%</text>
+      <text x="110" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">OVERALL</text>
+    `;
+    document.getElementById('donutLegend').innerHTML = `
+      <span style="color:#C83803;">&#9679; Earned (${pct}%)</span>
+      <span style="color:#64748b;">&#9679; Remaining (${100 - pct}%)</span>
+    `;
+  }
+
+  function buildRecommendations(overallPct, checkedCount) {
+    const r = [];
+    r.push(taskResults[1].score < 3
+      ? '<strong>Verb Tenses (Task 1):</strong> Review the difference between past simple (<em>grew</em>), past perfect (<em>had grown</em>), and future perfect (<em>will have grown</em>) with time phrases like <em>By the year 2000</em>.'
+      : '<strong>Verb Tenses (Task 1):</strong> Strong tense control! Continue matching time phrases carefully to future predictions (<em>will / is expected to grow</em>).');
+    r.push(taskResults[2].score < 5
+      ? '<strong>Sentence Variety (Task 2):</strong> Practice writing full sentences that pair a trend verb (<em>climb, drop</em>) with a precise adverb (<em>sharply, steadily</em>) and time frame.'
+      : '<strong>Sentence Variety (Task 2):</strong> Nice work combining verbs, adverbs, and time phrases—now challenge yourself to vary sentence openers.');
+    r.push(taskResults[3].score < 3
+      ? '<strong>Main Features (Task 3):</strong> Always look for the highest line, steepest rise, lowest category, and any downturn before writing.'
+      : '<strong>Main Features (Task 3):</strong> Good eye for trends! Keep summarizing overall movement before reporting individual numbers.');
+    r.push(taskResults[5].score < 3
+      ? '<strong>Academic Tone & No Speculation (Tasks 4–5):</strong> Never guess <em>why</em> a graph changed and avoid magazine-style questions. Stick to observable data and formal tone.'
+      : '<strong>Academic Tone (Tasks 4–5):</strong> Great job spotting mechanical listing, speculation, and informal tone!');
+    r.push(taskResults[6].score < 2
+      ? '<strong>Strong Overviews/Conclusions (Task 6):</strong> Step back in your conclusion to summarize the big-picture trends without repeating exact body-paragraph figures.'
+      : '<strong>Strong Overviews/Conclusions (Task 6):</strong> Excellent choice—keep your summaries concise and focused on key comparisons.');
+    r.push(taskResults[7].score < 5
+      ? '<strong>Comparative Adjectives (Task 7):</strong> Drill high-value Task 1 adjectives like <em>joint-lowest</em>, <em>notable</em>, <em>overall</em>, and <em>consistent</em>.'
+      : '<strong>Comparative Adjectives (Task 7):</strong> Your adjective precision is sharp—use these words naturally to elevate Lexical Resource.');
+    r.push(taskResults[8].score < 3
+      ? '<strong>Appropriate Adverbs (Tasks 8–9):</strong> Avoid emotional adverbs (<em>amazingly, shockingly, surprisingly, predictably</em>). Use objective terms like <em>markedly</em>, <em>gradually</em>, and <em>sharply</em>.'
+      : '<strong>Appropriate Adverbs (Tasks 8–9):</strong> You clearly distinguish objective academic adverbs from emotional ones.');
+    if (checkedCount < 11) {
+      r.push(`<strong>Completion & Word Count (Task 11):</strong> You checked <strong>${checkedCount}/11</strong> tasks. Finish the remaining activities and ensure your Task 1 essay reaches at least <strong>150 words</strong>.`);
+    } else if (taskResults[10].score < 2 || taskResults[11].score < 3) {
+      r.push('<strong>Word Forms & Length (Tasks 10–11):</strong> Switch between <em>verb + adverb</em> (<em>increased markedly</em>) and <em>adjective + noun</em> (<em>a steady rise</em>), and always write at least 150 words.');
+    } else {
+      r.push('<strong>Next Level (Tasks 10–11):</strong> Fantastic completion! Next, practice timing yourself to finish Task 1 in under <strong>20 minutes</strong> under real exam conditions.');
+    }
+    return r;
+  }
+
+  function printResults() {
+    // Ensure we are on results section and scrolled to top before printing
+    goToSection(12);
+    setTimeout(() => { window.print(); }, 200);
+  }
+</script>
+</body>
+</html>
+```[cite: 1]
